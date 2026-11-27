@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>City Guide Admin</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <section id="authScreen" aria-labelledby="loginTitle">
+    <div class="auth-switch">
+      <div class="as-container admin">
+        <div class="as-forms">
+          <form class="as-form admin signin active" id="loginForm">
+            <div class="as-inner">
+              <div class="brand auth-brand"><div class="logo">&#128205;</div><div>City Guide<small>Admin Console</small></div></div>
+              <h1 class="as-title" id="loginTitle">Admin sign in</h1>
+              <p class="as-sub">Sign in with an administrator account to continue.</p>
+              <div id="loginError" class="error" role="alert" hidden></div>
+              <label class="as-label" for="email">Admin email
+                <span class="as-field"><input id="email" name="email" type="email" placeholder="admin@cityguide.app" autocomplete="username" required></span>
+              </label>
+              <label class="as-label" for="password">Password
+                <span class="as-field"><input id="password" name="password" type="password" placeholder="Enter your password" autocomplete="current-password" required></span>
+              </label>
+              <button class="as-submit" type="submit">Sign in &#8594;</button>
+            </div>
+          </form>
+        </div>
+        
+    </div>
+  </section>
+
+  <div id="appShell" hidden>
+    <div id="scrim"></div>
+    <aside id="side" aria-label="Main navigation">
+      <div class="sh">
+        <div class="brand"><div class="logo">&#128205;</div><div>City Guide<small>Admin Console</small></div></div>
+        <div class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="Search places..." aria-label="Search places"></div>
+      </div>
+      <div class="sc">
+        <div class="gl">Main menu</div>
+        <button class="nav on" type="button" data-section="dashboard"><span class="nav-icon">&#9638;</span><span>Dashboard</span></button>
+        <button class="nav" type="button" data-section="places"><span class="nav-icon">&#8982;</span><span>Places</span></button>
+        <button class="nav" type="button" data-section="cities"><span class="nav-icon">&#9678;</span><span>Cities</span></button>
+      </div>
+      <div class="pro"><h5>Quick add</h5><p>Add a place to the guide.</p><button class="btn p w" id="quickAddPlace" type="button">+ Add place</button></div>
+      <div class="lo"><button class="nav out" id="logout" type="button"><span class="nav-icon">&#10140;</span><span>Sign out</span></button></div>
+      <div class="sf"><div class="av" id="avSide" aria-hidden="true"></div><div><b id="userNameSide">Admin</b><span id="userEmailSide"></span></div></div>
+    </aside>
+
+    <header class="top">
+      <button class="ib" id="menu" type="button" aria-label="Toggle menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
+      <h1 id="pageTitle">Dashboard</h1>
+      <div class="sp"><button class="ib" id="theme" type="button" aria-label="Toggle theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button><div class="av" id="avTop" aria-hidden="true"></div></div>
+    </header>
+
+    <main>
+      <section id="dashboard" aria-label="Dashboard overview">
+        <div class="grid stats" id="stats">
+          <div class="card stat"><div class="t"><span>Cities</span><span class="ico">&#9678;</span></div><p id="cityCount">--</p><span class="muted">Available in the guide</span></div>
+          <div class="card stat"><div class="t"><span>Places</span><span class="ico">&#8982;</span></div><p id="placeCount">--</p><span class="muted">Total places from API</span></div>
+        </div>
+        <div class="card overview-note"><h3>Admin overview</h3><p class="muted">Manage cities and places from this dashboard. Reviews can be viewed for each place. The API does not provide global review totals, user lists, or analytics.</p><button class="btn p" type="button" data-section="places">Manage places</button></div>
+        <div class="grid bento" id="bento">
+          <button class="bi wide keep" type="button" data-section="places"><div class="row"><span class="ico">&#8982;</span><span class="chip">Manage</span></div><h4>Places</h4><p>Create, update, remove and search attractions, restaurants, hotels and events.</p></button>
+          <button class="bi" type="button" data-section="cities"><div class="row"><span class="ico">&#9678;</span><span class="chip">Manage</span></div><h4>Cities</h4><p>Maintain the cities used by places in the guide.</p></button>
+          <div class="bi"><div class="row"><span class="ico">&#9733;</span><span class="chip">Moderate</span></div><h4>Reviews by place</h4><p>Open a place in the places list to view and moderate its reviews.</p></div>
+        </div>
+      </section>
+
+      <section id="places" hidden aria-label="Places">
+        <div class="bar"><h2>Places</h2><button class="btn p" id="addPlace" type="button">+ Add place</button></div>
+        <form class="filters" id="placeFilters">
+          <input id="placeSearch" type="search" placeholder="Search places">
+          <select id="filterCity" aria-label="Filter by city"><option value="">All cities</option></select>
+          <select id="filterCategory" aria-label="Filter by category"><option value="">All categories</option><option value="attraction">Attraction</option><option value="restaurant">Restaurant</option><option value="hotel">Hotel</option><option value="event">Event</option></select>
+          <input id="filterRating" type="number" min="1" max="5" step="0.1" placeholder="Minimum rating">
+          <select id="filterSort" aria-label="Sort places"><option value="rating">Top rated</option><option value="reviews">Most reviewed</option><option value="name">Name</option></select>
+          <button class="btn" type="submit">Apply filters</button>
+        </form>
+        <div class="card tw"><table><thead><tr><th>Name</th><th>City</th><th>Category</th><th>Rating</th><th>Actions</th></tr></thead><tbody id="placeRows"><tr><td colspan="5" class="muted">Sign in to load places.</td></tr></tbody></table>
+          <div class="gap pagination"><button class="btn" id="prevPage" type="button">Previous</button><span class="muted" id="pageInfo"></span><button class="btn" id="nextPage" type="button">Next</button></div>
+        </div>
+      </section>
+
+      <section id="cities" hidden aria-label="Cities">
+        <div class="bar"><h2>Cities</h2><button class="btn p" id="addCity" type="button">+ Add city</button></div>
+        <div class="card tw"><table><thead><tr><th>Name</th><th>Country</th><th>Coordinates</th><th>Actions</th></tr></thead><tbody id="cityRows"><tr><td colspan="4" class="muted">Sign in to load cities.</td></tr></tbody></table></div>
+      </section>
+
+      <section id="reviews" hidden aria-label="Reviews">
+        <div class="bar"><h2>Reviews</h2></div>
+        <div class="card"><label for="reviewPlace">Place</label><select id="reviewPlace"><option value="">Choose a place</option></select>
+          <div id="reviewList" class="review-list"><p class="muted">Choose a place to load its reviews.</p></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="cityDialog" class="wide">
+    <form id="cityForm">
+      <h3 id="cityDialogTitle">Add city</h3>
+      <label for="cityId">City ID</label><input id="cityId" required>
+      <div class="form-grid">
+        <div><label for="cityName">Name</label><input id="cityName" required></div>
+        <div><label for="cityCountry">Country</label><input id="cityCountry" required></div>
+        <div><label for="cityLat">Latitude</label><input id="cityLat" type="number" step="any" required></div>
+        <div><label for="cityLng">Longitude</label><input id="cityLng" type="number" step="any" required></div>
+        <div><label for="cityTimezone">Timezone</label><input id="cityTimezone" placeholder="Europe/Rome"></div>
+        <div><label for="cityHue">Hue (0 to 360)</label><input id="cityHue" type="number" min="0" max="360"></div>
+      </div>
+      <label for="cityBlurb">Short description</label><input id="cityBlurb" maxlength="200" required>
+      <label for="cityDescription">Description</label><textarea id="cityDescription" rows="3" required></textarea>
+      <div class="dialog-actions"><button class="btn" id="cancelCity" type="button">Cancel</button><button class="btn p" type="submit">Save city</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="placeDialog" class="wide">
+    <form id="placeForm">
+      <h3 id="placeDialogTitle">Add place</h3>
+      <label for="placeId">Place ID</label><input id="placeId" placeholder="Generated from name if blank">
+      <div class="form-grid">
+        <div><label for="placeName">Name</label><input id="placeName" required></div>
+        <div><label for="placeCity">City</label><select id="placeCity" required><option value="">Choose a city</option></select></div>
+        <div><label for="placeCategory">Category</label><select id="placeCategory" required><option value="attraction">Attraction</option><option value="restaurant">Restaurant</option><option value="hotel">Hotel</option><option value="event">Event</option></select></div>
+        <div><label for="placeRating">Base rating</label><input id="placeRating" type="number" min="1" max="5" step="0.1" value="3" required></div>
+        <div><label for="placeLat">Latitude</label><input id="placeLat" type="number" step="any" value="0"></div>
+        <div><label for="placeLng">Longitude</label><input id="placeLng" type="number" step="any" value="0"></div>
+        <div><label for="placePhone">Phone</label><input id="placePhone"></div>
+        <div><label for="placeWebsite">Website</label><input id="placeWebsite" type="url"></div>
+        <div><label for="placeOpens">Opens at</label><input id="placeOpens" type="time"></div>
+        <div><label for="placeCloses">Closes at</label><input id="placeCloses" type="time"></div>
+      </div>
+      <label for="placeDescription">Description</label><textarea id="placeDescription" rows="3" required></textarea>
+      <label for="placeAddress">Address</label><input id="placeAddress" required>
+      <label><input id="placeOpen24h" type="checkbox" class="inline-check"> Open 24 hours</label>
+      <label for="placeClosedDays">Closed days (1=Monday to 7=Sunday, comma separated)</label><input id="placeClosedDays" placeholder="1,7">
+      <label for="placeHours">Opening hours text</label><input id="placeHours" placeholder="Daily 09:00-19:00">
+      <label for="placeExtra">Extra information</label><input id="placeExtra">
+      <label for="placeImages">Images (up to 5 MB each)</label><input id="placeImages" type="file" accept="image/jpeg,image/png,image/webp" multiple>
+      <div id="placeImagesCurrent" class="image-list"></div>
+      <div class="dialog-actions"><button class="btn" id="cancelPlace" type="button">Cancel</button><button class="btn p" type="submit">Save place</button></div>
+    </form>
+  </dialog>
+
+  <div id="notice" class="notice" role="status" aria-live="polite" hidden></div>
+</body>
+</html>
