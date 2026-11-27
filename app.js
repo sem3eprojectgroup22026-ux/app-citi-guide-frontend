@@ -1,4 +1,4 @@
-const API_BASE = 'https://app-citi-guide-backend.onrender.com';
+const API_BASE = 'https://city-guide-backend-97jc.onrender.com';
 const ACCESS_KEY = 'cityguide_access_token';
 const REFRESH_KEY = 'cityguide_refresh_token';
 const USER_KEY = 'cityguide_admin_user';

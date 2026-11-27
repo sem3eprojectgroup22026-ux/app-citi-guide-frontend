@@ -16,7 +16,7 @@ python -m http.server 8000 --directory docs
 
 Then open `http://localhost:8000/`. Do not open the page as a `file://` URL: browser security rules can prevent its API requests from working.
 
-Sign in with an administrator account provisioned by the backend. The dashboard uses the production API at `https://app-citi-guide-backend.onrender.com`; it does not provide demo credentials or create admin accounts.
+Sign in with an administrator account provisioned by the backend. The dashboard uses the production API at `https://city-guide-backend-97jc.onrender.com`; it does not provide demo credentials or create admin accounts.
 
 ## Repository layout
 
